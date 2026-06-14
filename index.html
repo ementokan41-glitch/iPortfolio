@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Perpustakaan</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #0f172a;
+  --ink: #1e293b;
+  --royal: #1d4ed8;
+  --sky: #38bdf8;
+  --cream: #fef9f0;
+  --warm: #f59e0b;
+  --muted: #64748b;
+  --card-bg: #ffffff;
+  --section-bg: #f8fafc;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--royal); border-radius: 3px; }
+
+/* ── NAVBAR ── */
+.navbar {
+  background: rgba(15,23,42,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(56,189,248,0.15);
+  padding: 14px 0;
+  transition: all 0.3s ease;
+}
+.navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: #fff !important;
+  letter-spacing: 0.02em;
+}
+.navbar-brand .brand-icon {
+  background: linear-gradient(135deg, var(--royal), var(--sky));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-right: 6px;
+}
+.nav-link {
+  color: rgba(255,255,255,0.75) !important;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  padding: 6px 16px !important;
+  border-radius: 50px;
+  transition: all 0.25s;
+}
+.nav-link:hover, .nav-link.active {
+  color: #fff !important;
+  background: rgba(56,189,248,0.12);
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--navy);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(29,78,216,0.55) 60%, rgba(56,189,248,0.25) 100%),
+    url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1400') center/cover no-repeat;
+}
+.hero-grain {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.5; pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; }
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sky);
+  background: rgba(56,189,248,0.1);
+  border: 1px solid rgba(56,189,248,0.3);
+  padding: 6px 18px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.7s ease both;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.08;
+  margin-bottom: 24px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero h1 span {
+  background: linear-gradient(90deg, var(--sky), #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.7);
+  max-width: 500px;
+  line-height: 1.7;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+.hero-actions { animation: fadeUp 0.7s 0.3s ease both; }
+.btn-hero-primary {
+  background: linear-gradient(135deg, var(--royal), var(--sky));
+  color: #fff;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  transition: all 0.3s;
+  box-shadow: 0 8px 32px rgba(29,78,216,0.4);
+}
+.btn-hero-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(29,78,216,0.5);
+  color: #fff;
+}
+.btn-hero-secondary {
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+.btn-hero-secondary:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+}
+.hero-stats {
+  animation: fadeUp 0.7s 0.45s ease both;
+  display: flex; gap: 40px; margin-top: 48px; flex-wrap: wrap;
+}
+.stat-item { }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--sky);
+  line-height: 1;
+}
+.stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Floating book cover on hero */
+.hero-visual {
+  position: relative; z-index: 2;
+  animation: fadeUp 0.9s 0.2s ease both;
+}
+.hero-book-stack {
+  position: relative;
+  width: 320px; height: 380px;
+  margin: 0 auto;
+}
+.book-cover {
+  position: absolute;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+.book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bc-main { width: 200px; height: 280px; top: 50px; left: 60px; z-index: 3; animation: float1 4s ease-in-out infinite; }
+.bc-left { width: 160px; height: 220px; top: 90px; left: 0px; z-index: 2; opacity: 0.7; transform: rotate(-8deg); }
+.bc-right { width: 150px; height: 210px; top: 100px; right: 10px; z-index: 2; opacity: 0.65; transform: rotate(7deg); }
+.bc-badge {
+  position: absolute; top: -12px; right: -12px; z-index: 5;
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, var(--warm), #f97316);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700; color: #fff; text-align: center;
+  line-height: 1.2; text-transform: uppercase; letter-spacing: 0.04em;
+  box-shadow: 0 4px 16px rgba(245,158,11,0.5);
+  animation: pulse-badge 2s ease-in-out infinite;
+}
+
+/* ── SECTION HEADING ── */
+.section-heading { margin-bottom: 56px; }
+.section-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--royal);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.section-divider {
+  width: 48px; height: 4px;
+  background: linear-gradient(90deg, var(--royal), var(--sky));
+  border-radius: 2px;
+  margin: 16px auto 0;
+}
+
+/* ── SEARCH ── */
+.search-wrapper {
+  position: relative; max-width: 520px; margin: 0 auto 56px;
+}
+.search-wrapper .bi-search {
+  position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); font-size: 1.1rem; z-index: 2;
+}
+#searchBook {
+  padding: 16px 20px 16px 52px;
+  border: 2px solid #e2e8f0;
+  border-radius: 50px;
+  font-size: 1rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  transition: all 0.3s;
+  background: #fff;
+}
+#searchBook:focus {
+  border-color: var(--royal);
+  box-shadow: 0 0 0 4px rgba(29,78,216,0.1);
+  outline: none;
+}
+
+/* ── BOOK CARDS ── */
+.book-card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--card-bg);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease;
+  height: 100%;
+}
+.book-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+.book-card .card-img-wrapper {
+  position: relative; overflow: hidden; height: 220px;
+}
+.book-card .card-img-wrapper img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.book-card:hover .card-img-wrapper img { transform: scale(1.06); }
+.book-card .card-img-overlay-tag {
+  position: absolute; top: 14px; left: 14px;
+}
+.book-card .card-body { padding: 24px; }
+.book-card .book-category {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 10px; display: block;
+}
+.book-card h5 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-weight: 700;
+  color: var(--navy); margin-bottom: 10px;
+  line-height: 1.3;
+}
+.book-card p {
+  color: var(--muted); font-size: 0.9rem;
+  line-height: 1.6; margin-bottom: 20px;
+}
+.book-card .book-meta {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 0.78rem; color: var(--muted);
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.book-card .book-meta i { color: var(--warm); }
+.btn-read {
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 10px 0;
+  transition: all 0.25s;
+  letter-spacing: 0.03em;
+}
+.btn-read:hover { transform: scale(1.03); }
+.btn-detail {
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 10px 0;
+  border: 2px solid #e2e8f0;
+  background: transparent;
+  color: var(--ink);
+  transition: all 0.25s;
+}
+.btn-detail:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+
+/* ── LAYANAN ── */
+.layanan-section { background: var(--navy); }
+.service-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(29,78,216,0.15), rgba(56,189,248,0.05));
+  opacity: 0; transition: opacity 0.3s;
+}
+.service-card:hover { transform: translateY(-6px); border-color: rgba(56,189,248,0.3); }
+.service-card:hover::before { opacity: 1; }
+.service-icon-wrap {
+  width: 72px; height: 72px;
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 2rem;
+}
+.service-card h4 {
+  font-family: 'Playfair Display', serif;
+  color: #fff; font-size: 1.2rem; margin-bottom: 12px;
+}
+.service-card p { color: rgba(255,255,255,0.55); font-size: 0.92rem; line-height: 1.7; margin: 0; }
+
+/* ── FOOTER ── */
+footer {
+  background: #060d1a;
+  color: rgba(255,255,255,0.7);
+  padding: 56px 0 32px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; color: #fff; font-weight: 700;
+}
+.footer-tagline { font-size: 0.88rem; color: rgba(255,255,255,0.4); margin-top: 8px; }
+.footer-contact a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+.footer-contact a:hover { color: var(--sky); }
+.footer-contact li { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.9rem; }
+.footer-contact li i { color: var(--sky); font-size: 1rem; }
+.footer-divider { border-color: rgba(255,255,255,0.06); margin: 40px 0 24px; }
+.footer-copy { font-size: 0.82rem; color: rgba(255,255,255,0.3); }
+
+/* ── MODAL ── */
+.modal-content { border: none; border-radius: 20px; overflow: hidden; }
+.modal-header {
+  background: linear-gradient(135deg, var(--navy), var(--royal));
+  padding: 20px 28px;
+}
+.modal-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+.modal-body { padding: 28px; font-size: 0.95rem; line-height: 1.8; color: var(--ink); }
+.modal-body h4 { font-family: 'Playfair Display', serif; color: var(--navy); margin-bottom: 14px; }
+.modal-body ul { padding-left: 20px; }
+.modal-body ul li { margin-bottom: 8px; }
+.modal-footer { background: var(--section-bg); border-top: 1px solid #e2e8f0; padding: 16px 28px; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-14px) rotate(1deg); }
+}
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.08); }
+}
+
+.fade-in-up {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in-up.visible {
+  opacity: 1; transform: translateY(0);
+}
+
+/* stagger delay */
+.fade-in-up:nth-child(1) { transition-delay: 0s; }
+.fade-in-up:nth-child(2) { transition-delay: 0.1s; }
+.fade-in-up:nth-child(3) { transition-delay: 0.2s; }
+.fade-in-up:nth-child(4) { transition-delay: 0s; }
+.fade-in-up:nth-child(5) { transition-delay: 0.1s; }
+.fade-in-up:nth-child(6) { transition-delay: 0.2s; }
+
+/* scroll progress bar */
+#progress-bar {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--royal), var(--sky));
+  transition: width 0.1s;
+}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+  <div class="container">
+    <a href="#home" class="navbar-brand">
+      <span class="brand-icon"><i class="bi bi-book-half"></i></span>
+      Mobile Perpustakaan
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+        <li class="nav-item"><a href="#katalog" class="nav-link">Katalog</a></li>
+        <li class="nav-item"><a href="#layanan" class="nav-link">Layanan</a></li>
+        <li class="nav-item"><a href="#kontak" class="nav-link">Kontak</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="container py-5">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 hero-content">
+        <div class="hero-eyebrow"><i class="bi bi-stars me-1"></i> Platform Literasi Digital</div>
+        <h1>Mobile<br><span>Perpustakaan</span><br>Digital</h1>
+        <p>Akses ribuan buku digital berkualitas tinggi kapan saja, di mana saja. Tingkatkan pengetahuan Anda dengan koleksi terlengkap kami.</p>
+        <div class="hero-actions d-flex gap-3 flex-wrap mt-4">
+          <a href="#katalog" class="btn btn-hero-primary">
+            <i class="bi bi-book-open me-2"></i>Mulai Membaca
+          </a>
+          <a href="#layanan" class="btn btn-hero-secondary">
+            <i class="bi bi-grid me-2"></i>Lihat Layanan
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Koleksi Buku</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">12K</div>
+            <div class="stat-label">Pembaca Aktif</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Akses Penuh</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1 d-none d-lg-block hero-visual">
+        <div class="hero-book-stack">
+          <div class="book-cover bc-left">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=400" alt="">
+          </div>
+          <div class="book-cover bc-right">
+            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=400" alt="">
+          </div>
+          <div class="book-cover bc-main">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=400" alt="">
+            <div class="bc-badge">Buku<br>Pilihan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Katalog -->
+<section class="py-5 mt-4" id="katalog" style="background: var(--section-bg);">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span class="section-tag"><i class="bi bi-collection me-1"></i>Koleksi Kami</span>
+      <h2 class="section-title">Katalog Buku<br>Mobile Perpustakaan</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrapper">
+      <i class="bi bi-search"></i>
+      <input type="text" id="searchBook" class="form-control" placeholder="Cari judul buku..." onkeyup="cariBuku()">
+    </div>
+
+    <div class="row g-4" id="bookGrid">
+
+      <!-- Buku 1 -->
+      <div class="col-md-6 col-lg-4 book-item fade-in-up">
+        <div class="card book-card">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=800" alt="Belajar HTML">
+          </div>
+          <div class="card-body">
+            <span class="book-category text-primary book-title-meta">Programming</span>
+            <h5 class="book-title">Belajar HTML</h5>
+            <p>Pelajari dasar-dasar membuat website profesional menggunakan HTML dari nol hingga mahir.</p>
+            <div class="book-meta">
+              <span><i class="bi bi-person-fill"></i> Admin</span>
+              <span><i class="bi bi-file-text-fill"></i> 120 hal</span>
+              <span><i class="bi bi-star-fill"></i> 5.0</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-primary btn-read w-50" onclick="bacaBuku('Belajar HTML',`<h4>Bab 1 — Pengantar HTML</h4><p>HTML (HyperText Markup Language) adalah bahasa standar untuk membuat halaman web. Dengan HTML, Anda dapat membangun struktur konten digital yang kuat.</p><h5 class='mt-4'>Topik yang Dibahas:</h5><ul><li><strong>Heading</strong> — H1 hingga H6 untuk hierarki judul</li><li><strong>Paragraph</strong> — Blok teks dan konten</li><li><strong>Table</strong> — Menampilkan data terstruktur</li><li><strong>Form</strong> — Input interaktif dari pengguna</li></ul><p class='mt-3 text-muted'><em>Kuasai HTML sebagai fondasi utama pengembangan web modern.</em></p>`)">
+                <i class="bi bi-book-open me-1"></i>Baca
+              </button>
+              <button class="btn btn-detail w-50" onclick="detailBuku('Belajar HTML','Penulis : Admin\nHalaman : 120\nRating : ⭐⭐⭐⭐⭐\nKategori : Programming\nBahasa : Indonesia')">Detail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buku 2 -->
+      <div class="col-md-6 col-lg-4 book-item fade-in-up">
+        <div class="card book-card">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800" alt="Bootstrap Modern">
+          </div>
+          <div class="card-body">
+            <span class="book-category text-success book-title-meta">Web Design</span>
+            <h5 class="book-title">Bootstrap Modern</h5>
+            <p>Kuasai framework Bootstrap untuk membangun antarmuka web yang responsif dan modern.</p>
+            <div class="book-meta">
+              <span><i class="bi bi-person-fill"></i> Bootstrap Team</span>
+              <span><i class="bi bi-file-text-fill"></i> 150 hal</span>
+              <span><i class="bi bi-star-fill"></i> 5.0</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-success btn-read w-50" onclick="bacaBuku('Bootstrap Modern',`<h4>Bab 1 — Framework Bootstrap</h4><p>Bootstrap adalah framework CSS paling populer di dunia. Dengan sistem grid responsif dan komponen siap pakai, Anda dapat membangun website profesional dengan cepat.</p><h5 class='mt-4'>Komponen Utama:</h5><ul><li><strong>Navbar</strong> — Navigasi responsif dan fleksibel</li><li><strong>Card</strong> — Kontainer konten yang elegan</li><li><strong>Modal</strong> — Dialog pop-up interaktif</li><li><strong>Carousel</strong> — Slider gambar animatif</li></ul><p class='mt-3 text-muted'><em>Bootstrap mempercepat workflow pengembangan web secara drastis.</em></p>`)">
+                <i class="bi bi-book-open me-1"></i>Baca
+              </button>
+              <button class="btn btn-detail w-50" onclick="detailBuku('Bootstrap Modern','Penulis : Bootstrap Team\nHalaman : 150\nRating : ⭐⭐⭐⭐⭐\nKategori : Web Design\nBahasa : Indonesia')">Detail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buku 3 -->
+      <div class="col-md-6 col-lg-4 book-item fade-in-up">
+        <div class="card book-card">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800" alt="MySQL Database">
+          </div>
+          <div class="card-body">
+            <span class="book-category text-danger book-title-meta">Database</span>
+            <h5 class="book-title">MySQL Database</h5>
+            <p>Panduan lengkap belajar database relasional dan operasi CRUD untuk aplikasi web.</p>
+            <div class="book-meta">
+              <span><i class="bi bi-person-fill"></i> Admin</span>
+              <span><i class="bi bi-file-text-fill"></i> 170 hal</span>
+              <span><i class="bi bi-star-fill"></i> 4.0</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-danger btn-read w-50" onclick="bacaBuku('MySQL Database',`<h4>Bab 1 — Pengantar Database</h4><p>Database adalah sistem terorganisasi untuk menyimpan, mengelola, dan mengambil data secara efisien. MySQL adalah salah satu sistem manajemen database paling populer.</p><h5 class='mt-4'>Operasi Dasar:</h5><ul><li><strong>Create Database</strong> — Membuat basis data baru</li><li><strong>Create Table</strong> — Mendefinisikan struktur tabel</li><li><strong>Insert Data</strong> — Menambahkan record baru</li><li><strong>Delete Data</strong> — Menghapus data yang tidak diperlukan</li></ul>`)">
+                <i class="bi bi-book-open me-1"></i>Baca
+              </button>
+              <button class="btn btn-detail w-50" onclick="detailBuku('MySQL Database','Penulis : Admin\nHalaman : 170\nRating : ⭐⭐⭐⭐\nKategori : Database\nBahasa : Indonesia')">Detail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buku 4 -->
+      <div class="col-md-6 col-lg-4 book-item fade-in-up">
+        <div class="card book-card">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800" alt="Jaringan Komputer">
+          </div>
+          <div class="card-body">
+            <span class="book-category text-warning book-title-meta">Networking</span>
+            <h5 class="book-title">Jaringan Komputer</h5>
+            <p>Pahami konsep dan arsitektur jaringan komputer modern dari tingkat dasar hingga lanjutan.</p>
+            <div class="book-meta">
+              <span><i class="bi bi-person-fill"></i> Teknologi Team</span>
+              <span><i class="bi bi-file-text-fill"></i> 200 hal</span>
+              <span><i class="bi bi-star-fill"></i> 5.0</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-warning btn-read w-50" onclick="bacaBuku('Jaringan Komputer',`<h4>Bab 1 — Dasar Networking</h4><p>Jaringan komputer memungkinkan perangkat untuk saling berkomunikasi dan berbagi sumber daya. Pemahaman jaringan sangat krusial di era digital ini.</p><h5 class='mt-4'>Komponen Jaringan:</h5><ul><li><strong>Router</strong> — Penghubung antar jaringan berbeda</li><li><strong>Switch</strong> — Penghubung perangkat dalam jaringan lokal</li><li><strong>Internet</strong> — Jaringan global terbesar di dunia</li></ul>`)">
+                <i class="bi bi-book-open me-1"></i>Baca
+              </button>
+              <button class="btn btn-detail w-50" onclick="detailBuku('Jaringan Komputer','Penulis : Teknologi Team\nHalaman : 200\nRating : ⭐⭐⭐⭐⭐\nKategori : Networking\nBahasa : Indonesia')">Detail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buku 5 -->
+      <div class="col-md-6 col-lg-4 book-item fade-in-up">
+        <div class="card book-card">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=800" alt="UI UX Design">
+          </div>
+          <div class="card-body">
+            <span class="book-category text-info book-title-meta">Design</span>
+            <h5 class="book-title">UI UX Design</h5>
+            <p>Kuasai prinsip desain antarmuka dan pengalaman pengguna yang efektif untuk aplikasi modern.</p>
+            <div class="book-meta">
+              <span><i class="bi bi-person-fill"></i> Design Team</span>
+              <span><i class="bi bi-file-text-fill"></i> 145 hal</span>
+              <span><i class="bi bi-star-fill"></i> 5.0</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-info btn-read w-50" onclick="bacaBuku('UI UX Design',`<h4>Bab 1 — Prinsip UI/UX</h4><p>UI (User Interface) adalah tampilan visual, sedangkan UX (User Experience) adalah keseluruhan pengalaman pengguna. Keduanya harus berjalan beriringan untuk menciptakan produk digital yang luar biasa.</p><h5 class='mt-4'>Proses Desain:</h5><ul><li><strong>Wireframe</strong> — Kerangka awal tampilan</li><li><strong>Prototype</strong> — Model interaktif sebelum produksi</li><li><strong>User Experience</strong> — Pengujian dan iterasi berbasis pengguna</li></ul>`)">
+                <i class="bi bi-book-open me-1"></i>Baca
+              </button>
+              <button class="btn btn-detail w-50" onclick="detailBuku('UI UX Design','Penulis : Design Team\nHalaman : 145\nRating : ⭐⭐⭐⭐⭐\nKategori : Design\nBahasa : Indonesia')">Detail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buku 6 -->
+      <div class="col-md-6 col-lg-4 book-item fade-in-up">
+        <div class="card book-card">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=800" alt="Python Programming">
+          </div>
+          <div class="card-body">
+            <span class="book-category book-title-meta" style="color:#6b7280">Programming</span>
+            <h5 class="book-title">Python Programming</h5>
+            <p>Pelajari bahasa pemrograman Python yang powerful dari dasar hingga siap digunakan di industri.</p>
+            <div class="book-meta">
+              <span><i class="bi bi-person-fill"></i> Python Team</span>
+              <span><i class="bi bi-file-text-fill"></i> 250 hal</span>
+              <span><i class="bi bi-star-fill"></i> 5.0</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-dark btn-read w-50" onclick="bacaBuku('Python Programming',`<h4>Bab 1 — Pengenalan Python</h4><p>Python adalah bahasa pemrograman tingkat tinggi yang terkenal dengan sintaks yang bersih dan mudah dipelajari. Python digunakan secara luas di bidang web, data science, AI, dan otomasi.</p><h5 class='mt-4'>Konsep Dasar:</h5><ul><li><strong>Variabel</strong> — Menyimpan dan memanipulasi data</li><li><strong>Looping</strong> — Perulangan for dan while</li><li><strong>Function</strong> — Blok kode yang dapat dipanggil ulang</li></ul>`)">
+                <i class="bi bi-book-open me-1"></i>Baca
+              </button>
+              <button class="btn btn-detail w-50" onclick="detailBuku('Python Programming','Penulis : Python Team\nHalaman : 250\nRating : ⭐⭐⭐⭐⭐\nKategori : Programming\nBahasa : Indonesia')">Detail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Layanan -->
+<section class="layanan-section py-5" id="layanan">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span class="section-tag" style="color:var(--sky)"><i class="bi bi-lightning-fill me-1"></i>Apa yang Kami Tawarkan</span>
+      <h2 class="section-title" style="color:#fff">Layanan Mobile<br>Perpustakaan</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-in-up">
+        <div class="service-card">
+          <div class="service-icon-wrap" style="background:rgba(29,78,216,0.2);">
+            <i class="bi bi-book" style="color:#60a5fa"></i>
+          </div>
+          <h4>Baca Buku Online</h4>
+          <p>Akses dan baca koleksi buku digital kami kapan saja dan di mana saja tanpa batas waktu.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="service-card">
+          <div class="service-icon-wrap" style="background:rgba(16,185,129,0.2);">
+            <i class="bi bi-search" style="color:#34d399"></i>
+          </div>
+          <h4>Cari Buku</h4>
+          <p>Temukan buku yang Anda butuhkan dengan mudah melalui fitur pencarian berdasarkan judul dan kategori.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="service-card">
+          <div class="service-icon-wrap" style="background:rgba(239,68,68,0.2);">
+            <i class="bi bi-cloud-download" style="color:#f87171"></i>
+          </div>
+          <h4>Download Buku</h4>
+          <p>Unduh buku favorit Anda untuk dibaca secara offline tanpa memerlukan koneksi internet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="kontak">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-5">
+        <div class="footer-brand"><i class="bi bi-book-half me-2" style="color:var(--sky)"></i>Mobile Perpustakaan</div>
+        <p class="footer-tagline mt-2">Platform literasi digital terpercaya untuk generasi Indonesia yang cerdas dan berpengetahuan luas.</p>
+      </div>
+      <div class="col-md-3 offset-md-1">
+        <h6 style="color:#fff;font-family:'Playfair Display',serif;margin-bottom:20px;">Navigasi</h6>
+        <ul class="list-unstyled" style="font-size:0.9rem;">
+          <li class="mb-2"><a href="#home" style="color:rgba(255,255,255,0.55);text-decoration:none;" onmouseover="this.style.color='var(--sky)'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Home</a></li>
+          <li class="mb-2"><a href="#katalog" style="color:rgba(255,255,255,0.55);text-decoration:none;" onmouseover="this.style.color='var(--sky)'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Katalog Buku</a></li>
+          <li class="mb-2"><a href="#layanan" style="color:rgba(255,255,255,0.55);text-decoration:none;" onmouseover="this.style.color='var(--sky)'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Layanan</a></li>
+          <li class="mb-2"><a href="#kontak" style="color:rgba(255,255,255,0.55);text-decoration:none;" onmouseover="this.style.color='var(--sky)'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6 style="color:#fff;font-family:'Playfair Display',serif;margin-bottom:20px;">Kontak Kami</h6>
+        <ul class="list-unstyled footer-contact">
+          <li><i class="bi bi-envelope-fill"></i><a href="mailto:mobileperpus@gmail.com">mobileperpus@gmail.com</a></li>
+          <li><i class="bi bi-instagram"></i><a href="#">@mobileperpus</a></li>
+          <li><i class="bi bi-geo-alt-fill"></i><span style="color:rgba(255,255,255,0.55)">Yogyakarta, Indonesia</span></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="text-center footer-copy">
+      © 2026 Mobile Perpustakaan. Hak cipta dilindungi. Dibuat dengan <i class="bi bi-heart-fill text-danger"></i> untuk Indonesia.
+    </div>
+  </div>
+</footer>
+
+<!-- Modal Baca Buku -->
+<div class="modal fade" id="bookModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-white" id="bookTitle">Judul Buku</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="bookContent">Isi Buku</div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">
+          <i class="bi bi-x-lg me-1"></i>Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Scroll progress bar
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progress-bar').style.width = (scrollTop / scrollHeight * 100) + '%';
+});
+
+// Scroll-triggered fade in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+// Functions
+function bacaBuku(judul, isi) {
+  document.getElementById("bookTitle").innerText = '📖 ' + judul;
+  document.getElementById("bookContent").innerHTML = isi;
+  new bootstrap.Modal(document.getElementById("bookModal")).show();
+}
+
+function detailBuku(judul, detail) {
+  alert("📚 DETAIL BUKU\n\n" + judul + "\n\n" + detail);
+}
+
+function cariBuku() {
+  const input = document.getElementById("searchBook").value.toLowerCase();
+  document.querySelectorAll(".book-item").forEach(book => {
+    const title = book.querySelector(".book-title").innerText.toLowerCase();
+    book.style.display = title.includes(input) ? "block" : "none";
+  });
+}
+
+// Navbar shrink on scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').style.padding = window.scrollY > 60 ? '8px 0' : '14px 0';
+});
+</script>
+</body>
+</html>
